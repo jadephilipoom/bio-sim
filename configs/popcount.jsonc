@@ -1,0 +1,19 @@
+{
+  "fclk_mhz": 350,
+  "trace": { "file": "popcount.fst" },
+  "commands": [
+    // Setup copied from test-ws2812
+    { "cmd": "poke",    "name": "sfr_config", "value": "0x000" },
+    { "cmd": "fifo_event", "fifo": 1, "slot": 0, "level": 1,
+      "less_than": false, "greater_than": true, "equal_to": true },
+    // Load two cores with the popcount program.
+    { "cmd": "load",    "core": 0, "bin": "sw/popcount/popcount.bin" },
+    // Clock settings for copied from test-ws2812
+    { "cmd": "clock", "core": 0, "style": "int", "freq_hz": 6666667 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 0 },
+    { "cmd": "start",   "cores": [0] },
+    // Write some values into FIFO1
+    { "cmd": "fifo_write", "bank": 1, "data": [1,2,3,4,5,6,7,8] },
+    { "cmd": "run", "max_cycles": 100000, "stop_on_trap": false }
+  ]
+}
