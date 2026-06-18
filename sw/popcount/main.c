@@ -38,25 +38,7 @@ void main(void) {
 
             // After a short wait, clear everything
             wait_quantum();
-            wait_quantum();
-            wait_quantum();
-            wait_quantum();
-            wait_quantum();
-            wait_quantum();
-            wait_quantum();
-            wait_quantum();
             clear_gpio_pins_n(!output_mask);
-
-            // Pause for a bit before doing anything else to let the monitors
-            // do their work.
-            wait_quantum();
-            wait_quantum();
-            wait_quantum();
-            wait_quantum();
-            wait_quantum();
-            wait_quantum();
-            wait_quantum();
-            wait_quantum();
         }
     }
 }
