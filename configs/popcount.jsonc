@@ -8,8 +8,10 @@
       "less_than": false, "greater_than": true, "equal_to": true },
     // Load two cores with the popcount program.
     { "cmd": "load",    "core": 0, "bin": "sw/popcount/popcount.bin" },
+    { "cmd": "load",    "core": 1, "bin": "sw/popcount/popcount.bin" },
     // Clock settings for copied from test-ws2812
     { "cmd": "clock", "core": 0, "style": "int", "freq_hz": 6666667 },
+    { "cmd": "clock", "core": 1, "style": "int", "freq_hz": 6666667 },
     // Monitor GPIO pins
     { "cmd": "monitor", "signal": "gpio_out", "bit": 0 },
     { "cmd": "monitor", "signal": "gpio_out", "bit": 1 },
@@ -17,9 +19,15 @@
     { "cmd": "monitor", "signal": "gpio_out", "bit": 3 },
     { "cmd": "monitor", "signal": "gpio_out", "bit": 4 },
     { "cmd": "monitor", "signal": "gpio_out", "bit": 5 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 8 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 9 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 10 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 11 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 12 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 13 },
     // Start the cores
-    { "cmd": "start",   "cores": [0] },
-    // Write some values into FIFO1
+    { "cmd": "start",   "cores": [0,1] },
+    // Write some values into FIFO0
     { "cmd": "fifo_write",
         "bank": 0,
         "data": [
