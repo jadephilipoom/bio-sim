@@ -25,11 +25,15 @@ void lock(void) {
     uint32_t wait_flag = 1 << core_id();
     uint32_t higher_wait_mask = wait_flag - 1;
     uint32_t lower_wait_mask = ((1 << MAX_CORES) - 1) - higher_wait_mask;
-    while (event_status() & lower_wait_mask) {
-        // wait
+    while (!(event_status() & wait_flag)) {
+        while (event_status() & lower_wait_mask) {
+            // wait
+        }
+        // Attempt to set this core's "waiting" flag. The write might get
+        // dropped if another core tries in the same cycle, so we need the
+        // outer loop condition to keep trying until the wait flag is set.
+        set_event_bits(wait_flag);
     }
-    // Set this core's "waiting" flag.
-    set_event_bits(wait_flag);
 
     // Wait until there are no *higher-priority* (lower id) cores waiting and
     // the locked bit is false. 

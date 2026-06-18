@@ -9,9 +9,13 @@
     // Load two cores with the popcount program.
     { "cmd": "load",    "core": 0, "bin": "sw/popcount/popcount.bin" },
     { "cmd": "load",    "core": 1, "bin": "sw/popcount/popcount.bin" },
+    { "cmd": "load",    "core": 2, "bin": "sw/popcount/popcount.bin" },
+    { "cmd": "load",    "core": 3, "bin": "sw/popcount/popcount.bin" },
     // Clock settings for copied from test-ws2812
     { "cmd": "clock", "core": 0, "style": "int", "freq_hz": 6666667 },
     { "cmd": "clock", "core": 1, "style": "int", "freq_hz": 6666667 },
+    { "cmd": "clock", "core": 2, "style": "int", "freq_hz": 6666667 },
+    { "cmd": "clock", "core": 3, "style": "int", "freq_hz": 6666667 },
     // Monitor GPIO pins
     { "cmd": "monitor", "signal": "gpio_out", "bit": 0 },
     { "cmd": "monitor", "signal": "gpio_out", "bit": 1 },
@@ -25,8 +29,20 @@
     { "cmd": "monitor", "signal": "gpio_out", "bit": 11 },
     { "cmd": "monitor", "signal": "gpio_out", "bit": 12 },
     { "cmd": "monitor", "signal": "gpio_out", "bit": 13 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 16 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 17 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 18 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 19 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 20 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 21 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 24 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 25 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 26 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 27 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 28 },
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 29 },
     // Start the cores
-    { "cmd": "start",   "cores": [0,1] },
+    { "cmd": "start",   "cores": [0,1,2,3] },
     // Write some values into FIFO0
     { "cmd": "fifo_write",
         "bank": 0,
