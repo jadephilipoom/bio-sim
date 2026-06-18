@@ -25,7 +25,7 @@ void main(void) {
     // this allows us to poll the event register without blocking on it.
     set_event_mask(0);
 
-    // FIFO1
+    // FIFO0
     uint32_t fifo0_slot0_mask = FIFO_EVENT_MASK(0, 0);
 
     while (1) {
