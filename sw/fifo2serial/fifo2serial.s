@@ -1,4 +1,4 @@
-_start:
+BM_FIFO2SERIAL_BIO_START:
 /* Set gpio mask (only one output bit at gpio[0]). */
 addi x26, x0, 1
 /* Set gpio[0] as output. */

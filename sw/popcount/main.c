@@ -50,14 +50,6 @@ void unlock(void) {
 }
 
 void main(void) {
-    // No GPIO pins are used.
-    uint32_t output_mask = 0;
-    uint32_t input_mask = 0;
-
-    set_gpio_mask(output_mask | input_mask);
-    set_output_pins(output_mask);
-    set_input_pins(input_mask);
-
     // set event mask to 0, so that we don't halt when the event register is read.
     // this allows us to poll the event register without blocking on it.
     set_event_mask(0);
