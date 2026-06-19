@@ -139,6 +139,9 @@ module bio #(
     logic host_event_set_valid;
     logic [23:0] host_event_clr;
     logic host_event_clr_valid;
+    logic host_event_write_attempted;
+    logic [NUM_MACH-1:0] event_write_attempted;
+    logic [NUM_MACH-1:0] event_write_ignored;
 
     logic [29:0] core_clk_count [NUM_MACH];
 
@@ -449,6 +452,12 @@ module bio #(
         for(genvar j = 0; j < NUM_MACH; j = j + 1) begin: stalls
             always_comb begin
                 extclk_selected[j] = gpio_in_cleaned[extclk_gpio_aclk[j]];
+                host_event_write_attempted = host_event_set_valid || host_event_clr_valid;
+                event_write_attempted = event_set_valid || event_clr_valid;
+                event_write_ignored[0] = host_event_write_attempted;
+                event_write_ignored[1] = event_write_attempted[0] || event_write_ignored[0];
+                event_write_ignored[2] = event_write_attempted[1] || event_write_ignored[1];
+                event_write_ignored[3] = event_write_attempted[2] || event_write_ignored[2];
                 // stall is probably critical path...?
                 stall[j] = (
                     quanta_halt[j] & ~quantum[j]                        // stall to next quanta
@@ -456,7 +465,8 @@ module bio #(
                       ~{regfifo_readable[3], regfifo_readable[2], regfifo_readable[1], regfifo_readable[0]}) != '0
                     | (mach_regfifo_wr[j] &                              // FIFO write but full
                       ~{regfifo_writable[3], regfifo_writable[2], regfifo_writable[1], regfifo_writable[0]}) != '0
-                    | stalling_for_event[j]                             // event stall
+                    | stalling_for_event[j]                             // event read stall
+                    | event_write_attempted[j] & event_write_ignored[j] // event write stall
                 ) || ~en_sync[j];                                       // overall machine enable
             end
             always_ff @(posedge aclk) begin
