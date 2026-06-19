@@ -21,7 +21,7 @@
     { "cmd": "clock", "core": 2, "style": "int", "freq_hz": 6666667 },
     { "cmd": "clock", "core": 3, "style": "int", "freq_hz": 6666667 },
     // Monitor output GPIO pin.
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 1 },
+    { "cmd": "monitor", "signal": "gpio_out" },
     // Start the cores
     { "cmd": "start",   "cores": [0,1,2,3] },
     // Write some values into FIFO0
