@@ -50,17 +50,13 @@ void unlock(void) {
 }
 
 void main(void) {
-    // No input pins, 6 output pins at byte offsets so the hex is readable 
-    uint32_t output_mask = 0x3f3f3f3f;
+    // No GPIO pins are used.
+    uint32_t output_mask = 0;
     uint32_t input_mask = 0;
 
     set_gpio_mask(output_mask | input_mask);
     set_output_pins(output_mask);
     set_input_pins(input_mask);
-
-    // This core's GPIO offset is set by its id.
-    uint32_t gpio_mask = 0x3f;
-    uint32_t gpio_offset = 8 * core_id();
 
     // set event mask to 0, so that we don't halt when the event register is read.
     // this allows us to poll the event register without blocking on it.
@@ -76,13 +72,11 @@ void main(void) {
             uint32_t incoming = pop_fifo0();
             unlock();
 
-            // Write the count to all output pins at once.
+            // Write the count to the output FIFO (no need to lock).
             uint32_t count = popcount(incoming);
-            set_gpio_pins((count & gpio_mask) << gpio_offset);
+            wait_quantum(); // try to trigger race conditions (TODO: remove)
+            push_fifo1(count);
 
-            // After a short wait, clear all this core's gpio pins.
-            wait_quantum();
-            clear_gpio_pins_n(!(gpio_mask << gpio_offset));
         }
     }
 }

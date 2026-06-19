@@ -4,21 +4,24 @@
   "commands": [
     // SFR setup copied from test-ws2812
     { "cmd": "poke",    "name": "sfr_config", "value": "0x000" },
-    // Set up FIFO0 events flags.
+    // Set up fifo event flags.
     { "cmd": "fifo_event", "fifo": 0, "slot": 0, "level": 1,
       "less_than": false, "greater_than": true, "equal_to": true },
-    // Load all cores with the popcount program.
+    { "cmd": "fifo_event", "fifo": 1, "slot": 0, "level": 1,
+      "less_than": false, "greater_than": true, "equal_to": true },
+    // Load some cores with the popcount program.
     { "cmd": "load",    "core": 0, "bin": "sw/popcount/popcount.bin" },
     { "cmd": "load",    "core": 1, "bin": "sw/popcount/popcount.bin" },
     { "cmd": "load",    "core": 2, "bin": "sw/popcount/popcount.bin" },
-    { "cmd": "load",    "core": 3, "bin": "sw/popcount/popcount.bin" },
+    // Load one core with a program to print results.
+    { "cmd": "load",    "core": 3, "bin": "sw/fifo2serial/fifo2serial.bin" },
     // Clock settings for copied from test-ws2812
     { "cmd": "clock", "core": 0, "style": "int", "freq_hz": 6666667 },
     { "cmd": "clock", "core": 1, "style": "int", "freq_hz": 6666667 },
     { "cmd": "clock", "core": 2, "style": "int", "freq_hz": 6666667 },
     { "cmd": "clock", "core": 3, "style": "int", "freq_hz": 6666667 },
-    // Monitor GPIO pins
-    { "cmd": "monitor", "signal": "gpio_out" },
+    // Monitor output GPIO pin.
+    { "cmd": "monitor", "signal": "gpio_out", "bit": 1 },
     // Start the cores
     { "cmd": "start",   "cores": [0,1,2,3] },
     // Write some values into FIFO0
