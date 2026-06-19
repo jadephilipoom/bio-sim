@@ -73,8 +73,8 @@ def process(text: str) -> str:
 
 if __name__ == "__main__":
     if len(sys.argv) == 1 or sys.argv[1] in ("-h", "--help"):
-        print("Usage: riscv_regs.py <input.s> [output.s]")
-        print("       cat input.s | riscv_regs.py -")
+        print(f"Usage: {sys.argv[0]} <input.s> [output.s]")
+        print(f"       cat input.s | {sys.argv[0]} -")
         sys.exit(0)
 
     src = sys.argv[1]
