@@ -2,11 +2,12 @@
   "fclk_mhz": 350,
   "trace": { "file": "popcount.fst" },
   "commands": [
-    // Setup copied from test-ws2812
+    // SFR setup copied from test-ws2812
     { "cmd": "poke",    "name": "sfr_config", "value": "0x000" },
+    // Set up FIFO0 events flags.
     { "cmd": "fifo_event", "fifo": 0, "slot": 0, "level": 1,
       "less_than": false, "greater_than": true, "equal_to": true },
-    // Load two cores with the popcount program.
+    // Load all cores with the popcount program.
     { "cmd": "load",    "core": 0, "bin": "sw/popcount/popcount.bin" },
     { "cmd": "load",    "core": 1, "bin": "sw/popcount/popcount.bin" },
     { "cmd": "load",    "core": 2, "bin": "sw/popcount/popcount.bin" },
@@ -17,30 +18,7 @@
     { "cmd": "clock", "core": 2, "style": "int", "freq_hz": 6666667 },
     { "cmd": "clock", "core": 3, "style": "int", "freq_hz": 6666667 },
     // Monitor GPIO pins
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 0 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 1 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 2 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 3 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 4 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 5 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 8 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 9 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 10 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 11 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 12 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 13 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 16 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 17 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 18 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 19 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 20 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 21 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 24 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 25 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 26 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 27 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 28 },
-    { "cmd": "monitor", "signal": "gpio_out", "bit": 29 },
+    { "cmd": "monitor", "signal": "gpio_out" },
     // Start the cores
     { "cmd": "start",   "cores": [0,1,2,3] },
     // Write some values into FIFO0
